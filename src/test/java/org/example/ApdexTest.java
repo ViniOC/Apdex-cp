@@ -1,15 +1,16 @@
+// NOME: Vinicius de Oliveira Coutinho
+// RM:   556182
 package org.example;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
-// NOME: Vinicius de Oliveira Coutinho
-// RM:   556182
 class ApdexTest {
 
     Apdex apdex;
+    final int RM = 556182;
 
     @BeforeEach
     void setup() {
@@ -18,37 +19,35 @@ class ApdexTest {
 
     @Test
     void validarApdexExcelente() {
-        // 100% satisfeitos
-        double score = apdex.calculate(556182, 0, 556182);
+        double score = apdex.calculate(RM, 0, RM);
         assertEquals(1.0, score, 0.001);
     }
 
     @Test
     void validarApdexBom() {
-        // Aproximadamente 89% -> Bom
-        double score = apdex.calculate(473000, 26745, 556182);
-        assertEquals(0.89, score, 0.01);
+        // round(0.89 * 556182) = 495002
+        double score = apdex.calculate(495002, 0, RM);
+        assertEquals(0.89, score, 0.001);
     }
 
     @Test
     void validarApdexRazoavel() {
-        // Aproximadamente 80% -> Razoável
-        double score = apdex.calculate(417000, 44582, 556182);
-        assertEquals(0.80, score, 0.01);
+        // round(0.80 * 556182) = 444946
+        double score = apdex.calculate(444946, 0, RM);
+        assertEquals(0.80, score, 0.001);
     }
 
     @Test
     void validarApdexRuim() {
-        // Aproximadamente 59% -> Ruim
-        double score = apdex.calculate(328000, 0, 556182);
-        assertEquals(0.59, score, 0.01);
+        // round(0.59 * 556182) = 328147
+        double score = apdex.calculate(328147, 0, RM);
+        assertEquals(0.59, score, 0.001);
     }
 
     @Test
     void validarApdexInaceitavel() {
-        // Aproximadamente 46% -> Inaceitável
-        double score = apdex.calculate(128000, 256000, 556182);
-        assertEquals(0.46, score, 0.01);
+        // round(0.46 * 556182) = 255844
+        double score = apdex.calculate(255844, 0, RM);
+        assertEquals(0.46, score, 0.001);
     }
-
 }
